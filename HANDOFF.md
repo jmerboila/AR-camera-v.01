@@ -1,5 +1,5 @@
 # Handoff — AR Snack Poster
-Updated: 2026-11-30 22:59
+Updated: 2026-12-01
 
 ## Goal
 Free WebAR for an OOH snack poster: the printed poster is a teaser ("DON'T LOOK."); scanning the QR code and pointing a phone at the poster plays the full animated ad on top of it. Brand is made up: Flare Bites chili-lime crisps.
@@ -14,16 +14,16 @@ Free WebAR for an OOH snack poster: the printed poster is a teaser ("DON'T LOOK.
 - Guide: `README.md`.
 
 ## In progress (where it stopped)
-- Nothing is half-done. The test server has been stopped. The page is not published yet, and the QR code still points to `https://example.com/ar.html`.
+- Published 2026-12-01: repo https://github.com/jmerboila/AR-camera-v.01 (public), live at https://jmerboila.github.io/AR-camera-v.01/ar.html. The QR code on the poster points to this link, and `targets.mind` was compiled again to match. `src/test_ar.html` is not published (.gitignore).
+- Waiting on the user's phone test: phone camera pointed at `assets/target.png` shown on the PC screen.
 
 ## Next steps
-1. With the user's OK, publish the folder to GitHub Pages (HTTPS is required for phone cameras).
-2. Run `python src/make_teaser.py https://<published-url>/ar.html` to put the real URL in the QR code.
-3. Run `python src/serve.py`, open `http://localhost:8800/src/compile.html`, wait for DONE (this re-makes `targets.mind`), then re-publish.
-4. User tests on a real iPhone and an Android phone, using an A3/A4 matte test print.
-5. User builds the final teaser in InDesign and the final ad in After Effects (same 2:3 frame), then repeat steps 2–3.
+1. Fix whatever the phone test shows, then commit and `git push` (Pages redeploys in about 1 minute).
+2. User tests a real iPhone and a real Android phone with an A3/A4 matte test print.
+3. User builds the final teaser in InDesign and the final ad in After Effects (same 2:3 frame), then runs `python src/make_teaser.py https://jmerboila.github.io/AR-camera-v.01/ar.html`, compiles again with `python src/serve.py` + `http://localhost:8800/src/compile.html`, and pushes.
 
 ## Decisions & gotchas
+- The local tunnel (localhost.run) worked only after `serve.py` listened on ::1 too, and it was slow. Use GitHub Pages instead.
 - WebAR, not an AR app: an app download loses most people.
 - The teaser cannot be blank. Trackers need detail everywhere, so it is a busy pattern with one hook line.
 - Any change to the poster art (including a new QR code) means `targets.mind` must be compiled again.
