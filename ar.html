@@ -41,7 +41,7 @@
     <a-entity id="poster" mindar-image-target="targetIndex: 0">
       <a-video src="#ad" width="1" height="1.5" position="0 0 0.01"></a-video>
       <!-- 3D bag + chips pop out of the poster (built by src/3d/make_glb.py) -->
-      <a-gltf-model src="#bag3d" animation-mixer="clip: *; loop: repeat"></a-gltf-model>
+      <a-gltf-model src="#bag3d" animation-mixer="clip: *; loop: once; clampWhenFinished: true"></a-gltf-model>
     </a-entity>
   </a-scene>
 
