@@ -13,7 +13,7 @@ Free WebAR for an OOH snack poster: the printed poster is a teaser ("DON'T LOOK.
 - Published 2026-12-01: repo https://github.com/jmerboila/AR-camera-v.01 (public), live at https://jmerboila.github.io/AR-camera-v.01/ar.html. The poster's QR code points there. `src/test_ar.html` is not published (.gitignore).
 - Phone test PASSED 2026-12-01: the user's phone scanned the QR, tracked `target.png` on the PC screen, and played the ad.
 - 3D test 2026-12-01: `ar3d.html` adds `assets/bag3d.glb` (122 KB, animated bag + 14 chips, built headless by `src/3d/make_glb.py` in Blender 5.3) on top of the video, played by aframe-extras 7.2.0 `animation-mixer`. Passed in Chrome with the fake camera (`src/test_ar3d.html`, not published). Live at https://jmerboila.github.io/AR-camera-v.01/ar3d.html. Not tested on a phone yet. Known look issue: the 3D bag overlaps the 2D bag in the video.
-- SFX 2026-12-01: `src/add_sfx.py` mixes Adobe Audition SFX (royalty-free; license in C:devSFXSFX Libraryicenses.md) into `assets/ad.mp4`: sizzle bed, whoosh, bass hit, crunch, 2 punches, bell. silent original kept locally as `assets/_ad_silent.mp4` (gitignored). viewers tap "tap for sound". not listened to by a person yet.
+- SFX 2026-12-01: `src/add_sfx.py` mixes Adobe Audition SFX (royalty-free; license in `C:\dev\SFX\SFX Library\LICENSES.md`) into `assets/ad.mp4`: sizzle bed, whoosh, bass hit, crunch, 2 punches, bell. The silent original is kept locally as `assets/_ad_silent.mp4` (gitignored). Viewers tap "Tap for sound". A person has not listened to it yet.
 - 2026-12-01: moved the folder from `C:\dev\AR Snack Poster` to `C:\dev\AR\AR Snack Poster`. The git remote is unchanged.
 
 ## In progress (where it stopped)
