@@ -15,10 +15,10 @@ Free WebAR for an OOH snack poster: the printed poster is a teaser ("DON'T LOOK.
 
 ## In progress (where it stopped)
 - Published 2026-12-01: repo https://github.com/jmerboila/AR-camera-v.01 (public), live at https://jmerboila.github.io/AR-camera-v.01/ar.html. The QR code on the poster points to this link, and `targets.mind` was compiled again to match. `src/test_ar.html` is not published (.gitignore).
-- Waiting on the user's phone test: phone camera pointed at `assets/target.png` shown on the PC screen.
+- Phone test PASSED 2026-12-01: user's phone scanned the QR, tracked target.png on the PC screen, and played the ad.
 
 ## Next steps
-1. Fix whatever the phone test shows, then commit and `git push` (Pages redeploys in about 1 minute).
+1. Test on the other phone type (iPhone or Android, whichever was not used) with an A3/A4 matte test print.
 2. User tests a real iPhone and a real Android phone with an A3/A4 matte test print.
 3. User builds the final teaser in InDesign and the final ad in After Effects (same 2:3 frame), then runs `python src/make_teaser.py https://jmerboila.github.io/AR-camera-v.01/ar.html`, compiles again with `python src/serve.py` + `http://localhost:8800/src/compile.html`, and pushes.
 
