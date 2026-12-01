@@ -1,5 +1,5 @@
 # Handoff — AR Snack Poster
-Updated: 2026-12-01
+Updated: 2026-12-01 (moved to C:devARAR Snack Poster)
 
 ## Goal
 Free WebAR for an OOH snack poster: the printed poster is a teaser ("DON'T LOOK."); scanning the QR code and pointing a phone at the poster plays the full animated ad on top of it. Brand is made up: Flare Bites chili-lime crisps.
