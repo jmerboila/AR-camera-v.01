@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flare Bites AR</title>
+  <!-- Same pinned versions as C:\dev\AR (MindAR's official example). Test before bumping. -->
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  <style>
+    body { margin: 0; overflow: hidden; }
+    #sound { position: fixed; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 10;
+             padding: 14px; border: 0; border-radius: 10px; font: 600 16px system-ui, sans-serif; background: #96dc28; color: #19080a; }
+    #fail { display: none; position: fixed; inset: 0; z-index: 20; padding: 32px 16px; background: #19080a; color: #fff4e1;
+            font: 16px/1.5 system-ui, sans-serif; text-align: center; }
+    #fail video { width: 100%; max-width: 420px; }
+  </style>
+</head>
+<body>
+  <div id="fail">
+    <p>AR isn't working on this phone. Here's the ad:</p>
+    <video src="assets/ad.mp4" controls playsinline loop autoplay muted></video>
+  </div>
+  <button id="sound" type="button">Tap for sound</button>
+
+  <a-scene mindar-image="imageTargetSrc: assets/targets.mind; uiScanning: yes"
+           color-space="sRGB" renderer="colorManagement: true"
+           vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+    <a-assets>
+      <!-- muted + playsinline: required for iPhone autoplay -->
+      <video id="ad" src="assets/ad.mp4" preload="auto" muted playsinline webkit-playsinline loop crossorigin="anonymous"></video>
+    </a-assets>
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+    <!-- Target = 1 unit wide. Poster is 2:3, so the video is 1 x 1.5 and covers the whole poster. -->
+    <a-entity id="poster" mindar-image-target="targetIndex: 0">
+      <a-video src="#ad" width="1" height="1.5" position="0 0 0.01"></a-video>
+    </a-entity>
+  </a-scene>
+
+  <script>
+    const video = document.getElementById('ad');
+    const poster = document.getElementById('poster');
+    poster.addEventListener('targetFound', () => { video.currentTime = 0; video.play(); });
+    poster.addEventListener('targetLost', () => video.pause());
+    document.getElementById('sound').addEventListener('click', e => {
+      video.muted = !video.muted; video.play();
+      e.target.textContent = video.muted ? 'Tap for sound' : 'Mute';
+    });
+    document.querySelector('a-scene').addEventListener('arError', () => {
+      document.getElementById('fail').style.display = 'block';
+    });
+  </script>
+</body>
+</html>

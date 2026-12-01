@@ -25,13 +25,14 @@
   </div>
   <button id="sound" type="button">Tap for sound</button>
 
-  <a-scene mindar-image="imageTargetSrc: assets/targets.mind; uiScanning: yes"
+  <!-- filterMinCF/filterBeta: stronger smoothing = less shaking, slightly more lag (MindAR defaults 0.001 / 1000) -->
+  <a-scene mindar-image="imageTargetSrc: assets/targets.mind; uiScanning: yes; filterMinCF: 0.0001; filterBeta: 0.001"
            color-space="sRGB" renderer="colorManagement: true"
            vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
     <a-assets>
       <!-- muted + playsinline: required for iPhone autoplay -->
       <a-asset-item id="bag3d" src="assets/bag3d.glb"></a-asset-item>
-      <video id="ad" src="assets/ad.mp4" preload="auto" muted playsinline webkit-playsinline loop crossorigin="anonymous"></video>
+      <video id="ad" src="assets/ad_3d.mp4" preload="auto" muted playsinline webkit-playsinline loop crossorigin="anonymous"></video>
     </a-assets>
     <a-light type="ambient" intensity="0.8"></a-light>
     <a-light type="directional" intensity="1.2" position="0.5 1 1"></a-light>

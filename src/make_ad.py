@@ -1,6 +1,8 @@
 """Animated full ad, same 2:3 frame as the teaser so it overlays the print exactly.
 Renders PNG frames then encodes iPhone-safe H.264 with ffmpeg. 8 s loop @30fps, 720x1080."""
-import math, os, random, subprocess, shutil
+import math, os, random, subprocess, shutil, sys
+
+NO_BAG = "--no-bag" in sys.argv  # 3D page shows a 3D bag instead, so skip the flat bag and chips
 from PIL import Image, ImageDraw, ImageEnhance
 from art import teaser, bag, chip, font, DARK, CREAM, GOLD, LIME, RED
 
@@ -33,7 +35,7 @@ for f in range(FPS * SEC):
         d = ImageDraw.Draw(im)
     # chips burst out from the bag centre, then drift
     cx, cy = W / 2, H * .55
-    for a, dist, r, rot in chips:
+    for a, dist, r, rot in ([] if NO_BAG else chips):
         p = ease((t - 1.3) / .8)
         if p <= 0: continue
         x = cx + math.cos(a) * dist * W * p + math.sin(t * 2 + a) * 6
@@ -41,7 +43,7 @@ for f in range(FPS * SEC):
         chip(d, x, y, r * W, rot + t * 1.5)
     # bag drops in with bounce and slight wobble
     s = ease((t - .7) / .7)
-    if s > 0:
+    if s > 0 and not NO_BAG:
         b = B.resize((max(1, int(B.width * s)), max(1, int(B.height * s)))).rotate(math.sin(t * 3) * 4, expand=True)
         im.alpha_composite(b, (int(cx - b.width / 2), int(cy - b.height / 2)))
     # headline slams in word by word
@@ -64,7 +66,7 @@ for f in range(FPS * SEC):
         d.text((W / 2, y + H * .095), "In stores now", font=font("bahnschrift.ttf", int(W * .04)), fill=DARK, anchor="mm")
     im.convert("RGB").save(os.path.join(tmp, f"{f:04d}.png"))
 
-out = os.path.join(root, "assets", "ad.mp4")
+out = os.path.join(root, "assets", "ad_3d.mp4" if NO_BAG else "ad.mp4")
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", str(FPS), "-i", os.path.join(tmp, "%04d.png"),
                 "-c:v", "libx264", "-crf", "23", "-preset", "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out], check=True)
 shutil.rmtree(tmp)

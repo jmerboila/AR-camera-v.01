@@ -1,11 +1,11 @@
 """Adds SFX to assets/ad.mp4, timed to the animation in make_ad.py. Run after make_ad.py.
 Sounds: Adobe Audition SFX (royalty-free, OK for client/brand work; see C:\\dev\\SFX\\SFX Library\\LICENSES.md).
 Each entry: (file, start in source s, length s, place at s, volume)."""
-import os, subprocess, shutil
+import os, subprocess, shutil, sys
 
 LIB = r"C:\dev\SFX\SFX Library\Adobe Audition SFX"
 HERE = os.path.dirname(os.path.abspath(__file__))
-AD = os.path.join(HERE, "..", "assets", "ad.mp4")
+AD = os.path.join(HERE, "..", "assets", sys.argv[1] if len(sys.argv) > 1 else "ad.mp4")  # e.g. ad_3d.mp4
 SEC = 8  # ad length; the AR video loops, so everything fades out before 8 s
 
 CUES = [  # timings match make_ad.py
@@ -18,7 +18,7 @@ CUES = [  # timings match make_ad.py
     (r"cartoon\Cartoon\Cartoon Bell Hit 01.wav", 0.0, 1.8, 4.0, 0.7),  # CTA bar
 ]
 
-src = os.path.join(HERE, "..", "assets", "_ad_silent.mp4")
+src = AD.replace(".mp4", "_silent.mp4").replace("assets" + os.sep, "assets" + os.sep + "_")
 if not os.path.exists(src):
     shutil.copy(AD, src)  # keep the silent original so re-runs don't stack audio
 

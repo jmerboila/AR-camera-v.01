@@ -3,10 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Flare Bites AR</title>
+  <title>Flare Bites AR 3D</title>
   <!-- Same pinned versions as C:\dev\AR (MindAR's official example). Test before bumping. -->
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  <!-- animation-mixer plays the Blender animation inside the .glb -->
+  <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.2.0/dist/aframe-extras.min.js"></script>
   <style>
     body { margin: 0; overflow: hidden; }
     #sound { position: fixed; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 10;
@@ -23,17 +25,23 @@
   </div>
   <button id="sound" type="button">Tap for sound</button>
 
-  <a-scene mindar-image="imageTargetSrc: assets/targets.mind; uiScanning: yes"
+  <!-- filterMinCF/filterBeta: stronger smoothing = less shaking, slightly more lag (MindAR defaults 0.001 / 1000) -->
+  <a-scene mindar-image="imageTargetSrc: assets/targets.mind; uiScanning: yes; filterMinCF: 0.0001; filterBeta: 0.001"
            color-space="sRGB" renderer="colorManagement: true"
            vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
     <a-assets>
       <!-- muted + playsinline: required for iPhone autoplay -->
-      <video id="ad" src="assets/ad.mp4" preload="auto" muted playsinline webkit-playsinline loop crossorigin="anonymous"></video>
+      <a-asset-item id="bag3d" src="assets/bag3d.glb"></a-asset-item>
+      <video id="ad" src="assets/ad_3d.mp4" preload="auto" muted playsinline webkit-playsinline loop crossorigin="anonymous"></video>
     </a-assets>
+    <a-light type="ambient" intensity="0.8"></a-light>
+    <a-light type="directional" intensity="1.2" position="0.5 1 1"></a-light>
     <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
     <!-- Target = 1 unit wide. Poster is 2:3, so the video is 1 x 1.5 and covers the whole poster. -->
     <a-entity id="poster" mindar-image-target="targetIndex: 0">
       <a-video src="#ad" width="1" height="1.5" position="0 0 0.01"></a-video>
+      <!-- 3D bag + chips pop out of the poster (built by src/3d/make_glb.py) -->
+      <a-gltf-model src="#bag3d" animation-mixer="clip: *; loop: repeat"></a-gltf-model>
     </a-entity>
   </a-scene>
 
