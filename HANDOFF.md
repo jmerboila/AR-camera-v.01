@@ -25,8 +25,8 @@ Free WebAR for an OOH snack poster: the printed poster is a teaser ("DON'T LOOK.
 ## Next steps
 1. See the master to-do list `C:\dev\AR\TODO.md`.
 2. Start the real projects: get the real product/brand, the poster size, and the InDesign file from the user.
-2. For each real project, copy this folder as a template (new repo, for example AR-camera-v.02), swap in the real art and ad, put the new URL in the QR code, compile `targets.mind` again, and push.
-3. Test on both iPhone and Android with an A3/A4 matte test print before final printing.
+3. For each real project, copy this folder as a template (new repo, for example AR-camera-v.02), swap in the real art and ad, put the new URL in the QR code, compile `targets.mind` again, and push.
+4. Test on both iPhone and Android with an A3/A4 matte test print before final printing.
 
 ## Decisions & gotchas
 - WebAR, not an AR app: an app download loses most people. Hosting is free on GitHub Pages (HTTPS, which phone cameras need).
