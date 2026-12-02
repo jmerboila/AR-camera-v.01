@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Compiles assets/target.png into assets/targets.mind in the browser (same engine as MindAR's online compiler),
+<!-- Compiles every poster (assets/target.png = target 0, salo/target.png = target 1) into assets/targets.mind in the browser (same engine as MindAR's online compiler),
      then PUTs it to src/serve.py. Open http://localhost:8800/src/compile.html -->
 <pre id="log">compiling...</pre>
 <script type="module">
@@ -7,9 +7,11 @@ await import("https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.
 (async () => {
   const log = m => document.getElementById('log').textContent = m;
   try {
-    const img = new Image(); img.src = '../assets/target.png'; await img.decode();
+    // Order = targetIndex in ar.html. Add new posters at the end so old indexes keep working.
+    const imgs = await Promise.all(['../assets/target.png', '../salo/target.png'].map(async src => {
+      const img = new Image(); img.src = src; await img.decode(); return img; }));
     const c = new window.MINDAR.IMAGE.Compiler();
-    await c.compileImageTargets([img], p => log('compiling ' + p.toFixed(0) + '%'));
+    await c.compileImageTargets(imgs, p => log('compiling ' + p.toFixed(0) + '%'));
     const buf = await c.exportData();
     const r = await fetch('/save/targets.mind', { method: 'PUT', body: buf });
     log(r.ok ? 'DONE ' + buf.byteLength + ' bytes' : 'SAVE FAILED ' + r.status);
